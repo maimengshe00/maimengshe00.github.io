@@ -16,6 +16,21 @@ def sort_key(name):
     m = DATE_RE.search(name)
     return (m.group(1) if m else '', name)
 
+def dedup_key(name):
+    # Treat names differing only by separators/date hyphen as the same entry
+    # (e.g. "二次元日报2026-12-07.md" and "二次元日报-2026-12-07.md").
+    stem = name[:-3] if name.endswith('.md') else name
+    return re.sub(r'[-_\s]', '', stem).lower()
+
+def dedup(files):
+    # Keep one entry per normalized key; prefer the hyphenated (newer) name.
+    best = {}
+    for f in files:
+        k = dedup_key(f)
+        if k not in best or ('-' in f and '-' not in best[k]):
+            best[k] = f
+    return list(best.values())
+
 for dirpath, dirnames, filenames in os.walk(SRC):
     dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
     folder = Path(dirpath)
@@ -23,6 +38,7 @@ for dirpath, dirnames, filenames in os.walk(SRC):
         continue
     mds = sorted((f for f in filenames if f.endswith('.md') and f != 'README.md'),
                  key=sort_key, reverse=True)
+    mds = dedup(mds)
     if not mds:
         continue
     rel = folder.relative_to(SRC).as_posix()
