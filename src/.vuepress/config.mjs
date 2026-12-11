@@ -9,6 +9,9 @@ const base = process.env.VUEPRESS_BASE || '/'
 export default defineUserConfig({
   base,
   lang: 'zh-CN',
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.ico' }],
+  ],
   title: '卖萌社',
   description: '每日二次元资讯归档',
   bundler: viteBundler(),
