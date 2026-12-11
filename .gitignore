@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output (generated at deploy time)
+src/.vuepress/dist/
+src/.vuepress/dist-a/
+src/.vuepress/dist-b/
+src/.vuepress/dist-next/
+src/.vuepress/.cache/
+src/.vuepress/.temp/
+
+# Runtime helper files (server-only, not needed in repo)
+watch-vuepress.sh
+fix-names.py
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# dist symlink
+src/.vuepress/dist
