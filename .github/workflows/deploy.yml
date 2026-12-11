@@ -42,7 +42,7 @@ jobs:
         env:
           # User site (<user>.github.io) is served at root '/'.
           # Project sites are served under /<repo>/.
-          VUEPRESS_BASE: ${{ github.event.repository.name.endsWith('.github.io') && '/' || format('/{0}/', github.event.repository.name) }}
+          VUEPRESS_BASE: ${{ endsWith(github.event.repository.name, '.github.io') && '/' || format('/{0}/', github.event.repository.name) }}
         run: npm run build
 
       - name: Upload Pages artifact
