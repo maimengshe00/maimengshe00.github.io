@@ -13,6 +13,18 @@ export default defineUserConfig({
   description: '每日二次元资讯归档',
   bundler: viteBundler(),
   theme: themeDefault({
+    // 页脚 Contributors 链接统一指向个人站点
+    themePlugins: {
+      git: {
+        contributors: {
+          transform: (contributors) =>
+            contributors.map((contributor) => ({
+              ...contributor,
+              url: "https://www.maimengshe.com",
+            })),
+        },
+      },
+    },
     nav: [
       { text: '首页', link: '/' },
       { text: '日报归档', link: '/二次元日报/' },
