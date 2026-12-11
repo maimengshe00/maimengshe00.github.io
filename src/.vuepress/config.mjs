@@ -30,6 +30,7 @@ export default defineUserConfig({
       { text: '日报归档', link: '/二次元日报/' },
       { text: '周报归档', link: '/二次元周报/' },
       { text: '月报归档', link: '/二次元月报/' },
+      { text: '播客', link: 'https://maimengshe.podcast.xyz' },
     ],
     sidebar: [
       { text: '首页', link: '/' },
