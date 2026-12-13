@@ -12,6 +12,8 @@ src/.vuepress/.temp/
 # Runtime helper files (server-only, not needed in repo)
 watch-vuepress.sh
 fix-names.py
+auto-push.sh
+auto-push.log
 
 # OS / editor
 .DS_Store
