@@ -71,6 +71,10 @@ export default defineUserConfig({
         },
       },
     },
+    // 页面底部文案中文化
+    docFooter: { prev: '上一页', next: '下一页' },
+    lastUpdated: { text: '最后更新' },
+    contributorsText: '贡献者',
     nav: [
       { text: '首页', link: '/' },
       { text: '日报归档', link: '/二次元日报/' },
