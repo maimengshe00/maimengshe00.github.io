@@ -1,3 +1,6 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { themeDefault } from '@vuepress/theme-default'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { defineUserConfig } from 'vuepress'
@@ -5,6 +8,37 @@ import { defineUserConfig } from 'vuepress'
 // GitHub Pages serves the site at https://<user>.github.io/<repo>/.
 // Set VUEPRESS_BASE=/<repo>/ in GitHub Actions; default to root for local dev.
 const base = process.env.VUEPRESS_BASE || '/'
+
+// Build per-directory sidebars so prev/next (pager) points to adjacent posts.
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const SRC_DIR = path.resolve(HERE, '..')
+const DATE_RE = /(20\d{2}-\d{2}-\d{2})/
+function buildDirSidebar(dirName) {
+    const dir = path.join(SRC_DIR, dirName)
+    let files = []
+    try {
+        files = fs.readdirSync(dir).filter(
+            (f) => f.endsWith('.md') && f !== 'README.md'
+        )
+    } catch { /* directory missing */ }
+    const dateOf = (f) => {
+        const m = f.match(DATE_RE)
+        return m ? m[1] : ''
+    }
+    files.sort((a, b) => dateOf(b).localeCompare(dateOf(a)) || b.localeCompare(a))
+    return [
+        { text: '归档首页', link: '/' + dirName + '/' },
+        ...files.map((f) => {
+            const title = f.slice(0, -3)
+            return { text: title, link: '/' + dirName + '/' + title + '.html' }
+        }),
+    ]
+}
+const dirSidebar = {
+    '/二次元日报/': buildDirSidebar('二次元日报'),
+    '/二次元周报/': buildDirSidebar('二次元周报'),
+    '/二次元月报/': buildDirSidebar('二次元月报'),
+}
 
 export default defineUserConfig({
   base,
@@ -35,16 +69,19 @@ export default defineUserConfig({
       { text: '月报归档', link: '/二次元月报/' },
       { text: '播客', link: 'https://maimengshe.podcast.xyz' },
     ],
-    sidebar: [
-      { text: '首页', link: '/' },
-      {
-        text: '归档',
-        items: [
-          { text: '日报归档', link: '/二次元日报/' },
-          { text: '周报归档', link: '/二次元周报/' },
-          { text: '月报归档', link: '/二次元月报/' },
-        ],
-      },
-    ],
+    sidebar: {
+      '/': [
+        { text: '首页', link: '/' },
+        {
+          text: '归档',
+          children: [
+            { text: '日报归档', link: '/二次元日报/' },
+            { text: '周报归档', link: '/二次元周报/' },
+            { text: '月报归档', link: '/二次元月报/' },
+          ],
+        },
+      ],
+      ...dirSidebar,
+    },
   }),
 })
