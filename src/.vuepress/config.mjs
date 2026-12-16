@@ -28,12 +28,22 @@ function buildDirSidebar(dirName) {
     files.sort((a, b) => dateOf(b).localeCompare(dateOf(a)) || b.localeCompare(a))
     return [
         { text: '归档首页', link: '/' + dirName + '/' },
-        ...files.map((f) => {
-            const title = f.slice(0, -3)
-            return { text: title, link: '/' + dirName + '/' + title + '.html' }
-        }),
+        {
+            text: dirName,
+            collapsed: false,
+            items: files.map((f) => {
+                const title = f.slice(0, -3)
+                return { text: title, link: '/' + dirName + '/' + title + '.html' }
+            }),
+        },
+        { text: '归档导航', collapsed: false, items: [...ARCHIVE_NAV] },
     ]
 }
+const ARCHIVE_NAV = [
+    { text: '日报归档', link: '/二次元日报/' },
+    { text: '周报归档', link: '/二次元周报/' },
+    { text: '月报归档', link: '/二次元月报/' },
+]
 const dirSidebar = {
     '/二次元日报/': buildDirSidebar('二次元日报'),
     '/二次元周报/': buildDirSidebar('二次元周报'),
@@ -72,14 +82,7 @@ export default defineUserConfig({
     sidebar: {
       '/': [
         { text: '首页', link: '/' },
-        {
-          text: '归档',
-          children: [
-            { text: '日报归档', link: '/二次元日报/' },
-            { text: '周报归档', link: '/二次元周报/' },
-            { text: '月报归档', link: '/二次元月报/' },
-          ],
-        },
+        { text: '归档导航', collapsed: false, items: [...ARCHIVE_NAV] },
       ],
       ...dirSidebar,
     },
