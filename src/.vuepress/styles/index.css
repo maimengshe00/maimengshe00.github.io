@@ -1,0 +1,9 @@
+/* 详情页底部：贡献者显示在最后更新上方，整体靠右对齐 */
+.vp-doc-footer .edit-info {
+  justify-content: flex-end;
+}
+
+.vp-doc-footer .meta {
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
