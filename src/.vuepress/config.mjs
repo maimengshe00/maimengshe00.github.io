@@ -27,7 +27,7 @@ function buildDirSidebar(dirName) {
     }
     files.sort((a, b) => dateOf(b).localeCompare(dateOf(a)) || b.localeCompare(a))
     return [
-        { text: '归档首页', link: '/' + dirName + '/' },
+        { text: '归档导航', collapsed: false, items: [...ARCHIVE_NAV] },
         {
             text: dirName,
             collapsed: false,
@@ -36,7 +36,6 @@ function buildDirSidebar(dirName) {
                 return { text: title, link: '/' + dirName + '/' + title + '.html' }
             }),
         },
-        { text: '归档导航', collapsed: false, items: [...ARCHIVE_NAV] },
     ]
 }
 const ARCHIVE_NAV = [
