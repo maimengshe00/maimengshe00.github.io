@@ -22,3 +22,6 @@ Thumbs.db
 
 # dist symlink
 src/.vuepress/dist
+
+__pycache__/
+*.pyc
