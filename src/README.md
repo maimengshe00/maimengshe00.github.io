@@ -31,3 +31,7 @@ features:
     link: /二次元月报/
     linkText: 查看全部月报
 ---
+
+## 播客
+
+🎧 [卖萌社播客](https://maimengshe.podcast.xyz)
