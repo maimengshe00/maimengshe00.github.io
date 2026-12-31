@@ -32,8 +32,6 @@ features:
     linkText: 查看全部月报
 ---
 
-## 播客
-
 <a class="podcast-card" href="https://maimengshe.podcast.xyz" target="_blank" rel="noopener noreferrer">
   <span class="podcast-card-icon">🎧</span>
   <span class="podcast-card-body">

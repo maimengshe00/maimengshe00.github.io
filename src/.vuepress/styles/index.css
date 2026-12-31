@@ -26,8 +26,8 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  max-width: 46rem;
-  margin: 1rem auto 0;
+  max-width: 72rem;
+  margin: 1.5rem auto 0;
   padding: 1.5rem;
   border: 1px solid var(--vp-c-bg-soft);
   border-radius: 0.75rem;
