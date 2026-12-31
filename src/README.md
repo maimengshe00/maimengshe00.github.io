@@ -34,4 +34,11 @@ features:
 
 ## 播客
 
-🎧 [卖萌社播客](https://maimengshe.podcast.xyz)
+<a class="podcast-card" href="https://maimengshe.podcast.xyz" target="_blank" rel="noopener noreferrer">
+  <span class="podcast-card-icon">🎧</span>
+  <span class="podcast-card-body">
+    <span class="podcast-card-title">卖萌社播客</span>
+    <span class="podcast-card-desc">用声音聊二次元，点击收听最新节目。</span>
+  </span>
+  <span class="podcast-card-cta">前往收听 →</span>
+</a>
