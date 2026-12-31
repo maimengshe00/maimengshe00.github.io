@@ -7,3 +7,16 @@
   flex-direction: column-reverse;
   align-items: flex-end;
 }
+
+/* 首页 Hero 标题「卖萌社」调大 */
+.vp-hero .name {
+  font-size: 4.5rem !important;
+  line-height: 1.1 !important;
+}
+
+@media (max-width: 59.99rem) {
+  .vp-hero .name {
+    font-size: 3rem !important;
+    line-height: 1.15 !important;
+  }
+}
