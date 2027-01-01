@@ -42,11 +42,13 @@ const ARCHIVE_NAV = [
     { text: '日报归档', link: '/二次元日报/' },
     { text: '周报归档', link: '/二次元周报/' },
     { text: '月报归档', link: '/二次元月报/' },
+    { text: '年报归档', link: '/二次元年报/' },
 ]
 const dirSidebar = {
     '/二次元日报/': buildDirSidebar('二次元日报'),
     '/二次元周报/': buildDirSidebar('二次元周报'),
     '/二次元月报/': buildDirSidebar('二次元月报'),
+    '/二次元年报/': buildDirSidebar('二次元年报'),
 }
 
 export default defineUserConfig({
@@ -80,6 +82,7 @@ export default defineUserConfig({
       { text: '日报归档', link: '/二次元日报/' },
       { text: '周报归档', link: '/二次元周报/' },
       { text: '月报归档', link: '/二次元月报/' },
+      { text: '年报归档', link: '/二次元年报/' },
       { text: '播客', link: 'https://maimengshe.podcast.xyz' },
     ],
     sidebar: {

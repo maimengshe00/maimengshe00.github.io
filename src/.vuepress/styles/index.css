@@ -37,6 +37,10 @@
   transition: border-color .25s, transform .25s;
 }
 
+.vp-home-content .podcast-card + .podcast-card {
+  margin-top: 1rem;
+}
+
 .vp-home-content .podcast-card:hover {
   border-color: var(--vp-c-brand);
   transform: translateY(-2px);

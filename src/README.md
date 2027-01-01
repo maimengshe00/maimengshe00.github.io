@@ -32,6 +32,15 @@ features:
     linkText: 查看全部月报
 ---
 
+<a class="podcast-card" href="/二次元年报/二次元年报-2026.html">
+  <span class="podcast-card-icon">🏆</span>
+  <span class="podcast-card-body">
+    <span class="podcast-card-title">2026年度二次元新闻</span>
+    <span class="podcast-card-desc">回顾 2026 全年动画、漫画、游戏与展会大事记，一页看完整年。</span>
+  </span>
+  <span class="podcast-card-cta">阅读年报 →</span>
+</a>
+
 <a class="podcast-card" href="https://maimengshe.podcast.xyz" target="_blank" rel="noopener noreferrer">
   <span class="podcast-card-icon">🎧</span>
   <span class="podcast-card-body">
